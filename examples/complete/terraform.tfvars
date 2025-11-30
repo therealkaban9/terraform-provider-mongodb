@@ -1,0 +1,7 @@
+mongodb_connection_string = "mongodb://admin:password@localhost:27017/?authSource=admin"
+database_name = "myapp"
+admin_username = "app_admin"
+admin_password = "AdminPass123!"
+app_service_password = "ServicePass123!"
+analytics_password = "AnalyticsPass123!"
+job_processor_password = "JobPass123!"
