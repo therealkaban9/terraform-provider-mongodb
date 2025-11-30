@@ -166,5 +166,5 @@ See [TESTING.md](https://github.com/hashicorp/terraform-provider-mongodb/blob/ma
 
 ## Support
 
-- [GitHub Issues](https://github.com/hashicorp/terraform-provider-mongodb/issues)
+- [GitHub Issues](https://github.com/therealkaban9/terraform-provider-mongodb/issues)
 - [MongoDB Documentation](https://www.mongodb.com/docs/)

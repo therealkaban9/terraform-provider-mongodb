@@ -13,6 +13,7 @@ PROVIDER_VERSION = 1.0.0
 PROVIDER_ORG = therealkaban9
 GOOS := $(shell go env GOOS)
 GOARCH := $(shell go env GOARCH)
+USER_HOME := $(shell echo $$HOME)
 PLUGIN_DIR = ~/.terraform.d/plugins/$(PROVIDER_ORG)/$(PROVIDER_NAME)/$(PROVIDER_VERSION)/$(GOOS)_$(GOARCH)
 
 # E2E test with local provider and Docker Compose
@@ -118,7 +119,7 @@ clean:
 	rm -rf bin/
 	rm -rf dist/
 
-prepare-local-provider:
+provider-prepare-local-build:
 	$(call log,INFO,"Building provider for local development...")
 	go build -o terraform-provider-$(PROVIDER_NAME) ./cmd/terraform-provider-mongodb
 	$(call log,INFO,"Installing to local plugin directory...")
@@ -126,6 +127,16 @@ prepare-local-provider:
 	cp terraform-provider-$(PROVIDER_NAME) $(PLUGIN_DIR)/
 	rm terraform-provider-$(PROVIDER_NAME)
 	$(call log,INFO,"Provider installed to $(PLUGIN_DIR)")
+
+provider-prepare-dot-terraform:
+	@echo "Prepare template for provider $(PROVIDER_NAME) for user $(USER_HOME), OS=$(GOOS), ARCH=$(GOARCH)"
+	@echo "Please, add this configuration to $(USER_HOME)/.terraformrc"
+	@echo "provider_installation {"
+	@echo "  dev_overrides {"
+	@echo "    \"registry.terraform.io/$(PROVIDER_ORG)/$(PROVIDER_NAME)\" = \"$(PLUGIN_DIR)\""
+	@echo "  }"
+	@echo "  direct {}"
+	@echo "}"
 
 e2e-local-test-compose: setup-bats docker-down docker-up
 	$(call log,INFO,Running E2E test for example: $(E2E_TEST_CASE_FOLDER))
@@ -147,4 +158,4 @@ e2e-local-test-compose: setup-bats docker-down docker-up
 		$(call log,INFO,No Bats tests found in $(E2E_BATS_TEST_DIR)/ folder.); \
 	fi
 
-.PHONY: fmt lint test testunit testacc build install generate docker-up docker-down docker-logs docker-test clean prepare-local-provider e2e-local-test-compose
+.PHONY: fmt lint test testunit testacc build install generate docker-up docker-down docker-logs docker-test clean provider-prepare-local-build provider-prepare-dot-terraform e2e-local-test-compose
