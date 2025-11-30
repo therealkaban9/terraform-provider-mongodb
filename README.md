@@ -20,8 +20,8 @@ A production-ready Terraform provider for managing MongoDB resources, including 
 
 ## Requirements
 
-- [Terraform](https://developer.hashicorp.com/terraform/downloads) >= 1.5.0
-- [Go](https://golang.org/doc/install) >= 1.24.0
+- [Terraform](https://developer.hashicorp.com/terraform/downloads) >= 1.13.0
+- [Go](https://golang.org/doc/install) >= 1.25.0
 - MongoDB >= 4.4 (tested with MongoDB 7.0)
 
 ## Quick Start
@@ -97,30 +97,28 @@ See the [examples](./examples) directory for more complete examples.
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/hashicorp/terraform-provider-mongodb
+git clone https://github.com/therealkaban9/terraform-provider-mongodb
 cd terraform-provider-mongodb
 ```
 
-2. Build the provider:
-
+2. Build the provider and add it to terraform plugins provider:
 ```bash
-make build
+make prepare-local-provider
 ```
 
-This will create a binary in `bin/terraform-provider-mongodb`.
+3. Prepare and add coniguration for terraform (add output to ~/.terraformrc)
+```bash
+make provider-prepare-dot-terraform
+```
 
 ### Running Tests
-
 #### Unit Tests
-
 ```bash
 make testunit
 ```
 
 #### Acceptance Tests
-
 Start MongoDB with Docker:
-
 ```bash
 make docker-up
 ```
@@ -129,18 +127,6 @@ Run acceptance tests:
 
 ```bash
 make testacc
-```
-
-Or run both in one command:
-
-```bash
-make docker-test
-```
-
-Stop MongoDB:
-
-```bash
-make docker-down
 ```
 
 See [TESTING.md](./TESTING.md) for detailed testing instructions.
@@ -198,38 +184,6 @@ provider_installation {
 └── TESTING.md                          # Testing guide
 ```
 
-## Architecture
-
-### MongoDB Client
-
-The provider uses a custom MongoDB client with the following features:
-
-- **Interface-based design**: Easy to mock for testing
-- **Connection pooling**: Efficient resource usage
-- **Retry logic**: Automatic retry for transient errors with exponential backoff
-- **Error classification**: Proper handling of duplicate keys, not found, auth errors
-- **Graceful shutdown**: Clean connection cleanup
-
-### Resource Implementation
-
-All resources follow HashiCorp best practices:
-
-- **Terraform Plugin Framework**: Modern framework with improved type safety
-- **Idempotent operations**: Safe to run multiple times
-- **Proper state management**: Accurate tracking of resource state
-- **Import support**: Import existing resources
-- **Plan modifiers**: RequiresReplace for immutable fields
-- **Validators**: Input validation for MongoDB constraints
-
-## Best Practices
-
-1. **Use strong passwords**: Store passwords in secret management systems
-2. **Least privilege**: Grant only required permissions to users and roles
-3. **Environment variables**: Use `MONGODB_CONNECTION_STRING` instead of hardcoding
-4. **Collation planning**: Database collation cannot be changed after creation
-5. **Resource naming**: Use descriptive names for databases, users, and roles
-6. **Regular testing**: Test configurations in non-production environments first
-
 ## Contributing
 
 Contributions are welcome! Please:
@@ -256,5 +210,3 @@ This provider is licensed under the Mozilla Public License 2.0. See [LICENSE](./
 ## Acknowledgments
 
 - Built with [Terraform Plugin Framework](https://github.com/hashicorp/terraform-plugin-framework)
-- Uses [MongoDB Go Driver](https://github.com/mongodb/mongo-go-driver)
-- Inspired by HashiCorp's provider best practices

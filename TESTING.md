@@ -7,7 +7,7 @@ This document provides instructions for testing the MongoDB Terraform Provider l
 - Go 1.24.0 or later
 - Docker and Docker Compose
 - Make (optional, but recommended)
-- Terraform 1.5.0 or later
+- Terraform 1.13.0 or later
 
 ## Quick Start
 
@@ -32,29 +32,6 @@ make testunit
 
 ```bash
 make testacc
-```
-
-Or run tests with custom MongoDB connection:
-
-```bash
-MONGODB_CONNECTION_STRING="mongodb://admin:password@localhost:27017/?authSource=admin" make testacc
-```
-
-### 4. Run Full Test Suite with Docker
-
-```bash
-make docker-test
-```
-
-This command will:
-1. Start MongoDB in Docker
-2. Run all acceptance tests
-3. Clean up and stop MongoDB
-
-### 5. Stop MongoDB
-
-```bash
-make docker-down
 ```
 
 ## Manual Testing
@@ -131,17 +108,8 @@ resource "mongodb_role" "custom_role" {
 4. Run Terraform commands:
 
 ```bash
-terraform init
 terraform plan
 terraform apply
-```
-
-## Testing with MongoDB Atlas
-
-You can also test against MongoDB Atlas:
-
-```bash
-MONGODB_CONNECTION_STRING="mongodb+srv://<username>:<password>@<cluster>.mongodb.net/?retryWrites=true&w=majority" make testacc
 ```
 
 ## Environment Variables
@@ -222,26 +190,6 @@ If you encounter connection errors:
 
 If you encounter build errors:
 
-1. Ensure Go 1.24.0 or later is installed: `go version`
+1. Ensure Go 1.25.0 or later is installed: `go version`
 2. Update dependencies: `go mod tidy`
 3. Clean and rebuild: `make clean && make build`
-
-### Test Failures
-
-If tests fail:
-
-1. Check MongoDB is accessible
-2. Verify connection string is correct
-3. Check for port conflicts (port 27017)
-4. Review test logs for specific error messages
-
-## CI/CD
-
-Tests are automatically run on pull requests via GitHub Actions. The workflow:
-
-1. Starts MongoDB in Docker
-2. Runs unit tests
-3. Runs acceptance tests
-4. Reports coverage
-
-See `.github/workflows/test.yml` for configuration.

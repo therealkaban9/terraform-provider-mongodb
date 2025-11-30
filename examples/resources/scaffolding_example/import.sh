@@ -1,1 +1,0 @@
-terraform import mongodb_example.test "id-123"
