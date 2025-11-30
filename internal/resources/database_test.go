@@ -1,14 +1,28 @@
 // Copyright (c) HashiCorp, Inc.
 // SPDX-License-Identifier: MPL-2.0
 
-package provider
+package resources_test
 
 import (
 	"fmt"
+	"os"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-framework/providerserver"
+	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-provider-mongodb/internal/provider"
 )
+
+var testAccProtoV6ProviderFactories = map[string]func() (tfprotov6.ProviderServer, error){
+	"mongodb": providerserver.NewProtocol6WithError(provider.New("test")()),
+}
+
+func testAccPreCheck(t *testing.T) {
+	if v := os.Getenv("MONGODB_CONNECTION_STRING"); v == "" {
+		t.Fatal("MONGODB_CONNECTION_STRING must be set for acceptance tests")
+	}
+}
 
 func TestAccDatabaseResource(t *testing.T) {
 	resource.Test(t, resource.TestCase{
