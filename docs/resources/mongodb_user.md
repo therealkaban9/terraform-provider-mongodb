@@ -2,9 +2,10 @@
 page_title: "mongodb_user Resource"
 description: |-
   Manages a MongoDB user with role-based access control.
+subcategory: "Compute"
 ---
 
-# mongodb_user
+# mongodb_user managed
 
 Manages a MongoDB user with authentication credentials and role assignments. Users are authenticated against a specific database and can be granted roles across multiple databases.
 

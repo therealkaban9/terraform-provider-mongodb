@@ -1,7 +1,8 @@
 ---
 page_title: "mongodb_database Resource"
 description: |-
-  Manages a MongoDB database with optional collation settings.
+  Manages a MongoDB database with optional collation settings
+subcategory: "Compute"
 ---
 
 # mongodb_database

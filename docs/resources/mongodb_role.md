@@ -2,6 +2,7 @@
 page_title: "mongodb_role Resource"
 description: |-
   Manages a MongoDB custom role with granular privileges and role inheritance.
+subcategory: "Compute"
 ---
 
 # mongodb_role
