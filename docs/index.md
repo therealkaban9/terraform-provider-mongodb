@@ -2,6 +2,7 @@
 page_title: "MongoDB Provider"
 description: |-
   Terraform provider for managing MongoDB resources including databases, users, and roles.
+subcategory: "Compute"
 ---
 
 # MongoDB Provider
@@ -95,7 +96,7 @@ export MONGODB_AUTH_DATABASE=admin
 terraform apply
 ```
 
-## Schema
+## Argument Reference
 
 ### Optional
 
